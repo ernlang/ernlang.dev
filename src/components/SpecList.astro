@@ -1,0 +1,16 @@
+---
+import { loadSpecs } from "../lib/specs.js";
+
+const specs = await loadSpecs();
+---
+<ul class="spec-list">
+  {specs.map((spec) => (
+    <li>
+      <a href={`/specs/${spec.slug}/`}>
+        <strong>{spec.title}</strong>
+        <span class="summary">{spec.summary}</span>
+        <span class="edition">{spec.version}, {spec.date}<em>{spec.status}</em></span>
+      </a>
+    </li>
+  ))}
+</ul>

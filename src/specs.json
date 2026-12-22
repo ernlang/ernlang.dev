@@ -1,0 +1,23 @@
+{
+  "commit": "4a820ca9a164e69fc21ccc79e277181558f0543b",
+  "documents": [
+    {
+      "slug": "charter",
+      "title": "Language Charter",
+      "file": "ERN_Language_charter_v0.md",
+      "summary": "The objectives, principles and design order that every other document must respect."
+    },
+    {
+      "slug": "memory-model",
+      "title": "Memory Model",
+      "file": "ERN_Memory_Model_Specification_v0.1.md",
+      "summary": "The safe-code contract, and the abstract machine for allocations, bytes and accesses."
+    },
+    {
+      "slug": "concurrency-model",
+      "title": "Concurrency Model",
+      "file": "ERN_Concurrency_Model_Specification_v0.1.md",
+      "summary": "Execution contexts, synchronized authority, the reference mutex and data-race freedom."
+    }
+  ]
+}

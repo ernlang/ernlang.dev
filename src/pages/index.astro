@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import SpecList from "../components/SpecList.astro";
+import sample from "../components/sample.html?raw";
+
+const objectives = [
+  ["Runtime performance", "Highly performant native code, with controllable costs."],
+  ["Compilation speed", "Minimal development latency, and support for scale."],
+  ["Ergonomics", "Coherent, readable, expressive and practical for systems programming."],
+  ["Safety and predictability", "Precise reasoning about operations, resources and program behavior."],
+  ["Overall simplicity", "No unnecessary mechanisms, exceptions or complexity."],
+];
+---
+<Base
+  title="ERN, a systems programming language"
+  description="ERN is a general-purpose, low-level, systems-oriented programming language. It is currently in its design phase."
+  overDark
+>
+  <main id="content">
+    <section class="hero">
+      <div>
+        <h1>A systems language, specified first.</h1>
+        <p>ERN is a general-purpose, low-level language designed to combine high performance, extremely fast compilation, modern ergonomics, and precise control over resources.</p>
+        <a class="button" href="/specs/">Read the specifications</a>
+      </div>
+      <figure>
+        <img src="/logo.svg" alt="ERN logo: four tiles that read e, ʁ, ɛ, n clockwise" width="340" height="340" />
+        <figcaption><span>Read it clockwise</span><span class="ipa">[e.ʁɛn]</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="sample">
+      <div>
+        <h2>What it looks like</h2>
+        <p>A struct states the traits it satisfies, and is checked where it says so. Generic parameters sit in brackets. Results come back from an explicit return.</p>
+        <p class="note"><strong>Provisional notation.</strong> The semantics come first: this syntax will change before the grammar is final.</p>
+      </div>
+      <pre tabindex="0"><code set:html={sample.trimEnd()} /></pre>
+    </section>
+
+    <section class="objectives">
+      <h2>Five objectives, weighed together</h2>
+      <dl>
+        {objectives.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="status">
+      <h2>Where ERN stands</h2>
+      <p>ERN is in its design phase. There is no compiler to download yet: the language is being specified, and its semantics formally modeled in Lean 4.</p>
+      <SpecList />
+    </section>
+  </main>
+</Base>

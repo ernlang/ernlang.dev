@@ -1,0 +1,83 @@
+---
+import Base from "../../layouts/Base.astro";
+import { loadSpecs, shortCommit } from "../../lib/specs.js";
+
+export async function getStaticPaths() {
+  const specs = await loadSpecs();
+  return specs.map((spec) => ({ params: { slug: spec.slug }, props: { spec } }));
+}
+
+const { spec } = Astro.props;
+---
+<Base title={`${spec.title} | ERN`} description={spec.summary} active="specs">
+  <button class="toc-bar" type="button" popovertarget="toc"><span data-current>{spec.title}</span><span>Contents</span></button>
+  <div class="reader">
+    <nav id="toc" popover aria-label="Contents">
+      <ul>
+        {spec.toc.map((entry) => (
+          <li>
+            {entry.isPart ? (
+              <details>
+                <summary><span class="number">{entry.number}</span><span set:html={entry.html} /></summary>
+                <ul>
+                  {entry.children.map((child) => (
+                    <li><a href={`#${child.id}`}><span class="number">{child.number}</span><span set:html={child.html} /></a></li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a href={`#${entry.id}`}><span class="number">{entry.number}</span><span set:html={entry.html} /></a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <main id="content" class="document">
+      <header>
+        <h1>{spec.title}</h1>
+        <p>{spec.statement}<br /><a href={spec.source}>Source at {shortCommit}</a></p>
+      </header>
+      <Fragment set:html={spec.html} />
+    </main>
+  </div>
+</Base>
+
+<script>
+  const toc = document.getElementById("toc")!;
+  const bar = document.querySelector("[data-current]")!;
+  const links = new Map([...toc.querySelectorAll("a")].map((link) => [link.hash.slice(1), link]));
+  const headings = [...document.querySelectorAll<HTMLElement>(".document :is(h2, h3)[id]")].filter((h) => links.has(h.id));
+  let current: HTMLAnchorElement | undefined;
+  let opened: HTMLDetailsElement | null = null;
+
+  function update() {
+    const heading = headings.findLast((h) => h.getBoundingClientRect().top < 140);
+    const link = heading && links.get(heading.id);
+    if (!link || link === current) return;
+    current?.removeAttribute("aria-current");
+    link.setAttribute("aria-current", "location");
+    current = link;
+    bar.textContent = [...link.children].map((part) => part.textContent).join(" ").trim();
+
+    const part = link.closest("details");
+    if (part !== opened) {
+      if (opened) opened.open = false;
+      if (part) part.open = true;
+      opened = part;
+    }
+    const box = toc.getBoundingClientRect();
+    const at = link.getBoundingClientRect();
+    if (at.top < box.top || at.bottom > box.bottom) toc.scrollTop += at.top - box.top - box.height / 3;
+  }
+
+  let queued = false;
+  addEventListener("scroll", () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }, { passive: true });
+  toc.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a") && toc.matches(":popover-open")) toc.hidePopover();
+  });
+  update();
+</script>

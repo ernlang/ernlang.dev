@@ -1,0 +1,20 @@
+{
+  "name": "ernlang.dev",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "marked": "^18.4.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  }
+}

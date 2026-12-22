@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+
+const { title, description, active, overDark = false, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/logo-512.png", Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class:list={["site-header", { "over-dark": overDark }]}>
+      <a class="brand" href="/"><img src="/logo.svg" alt="" width="36" height="36" />ERN</a>
+      <nav aria-label="Main">
+        <a href="/specs/" aria-current={active === "specs" ? "true" : undefined}>Specifications</a>
+        <a href="https://github.com/ernlang/ern">GitHub</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <span>The ERN programming language</span>
+      <nav aria-label="Footer">
+        <a href="/specs/">Specifications</a>
+        <a href="https://github.com/ernlang/ern">GitHub</a>
+        <a href="mailto:hello@ernlang.dev">hello@ernlang.dev</a>
+      </nav>
+    </footer>
+  </body>
+</html>
