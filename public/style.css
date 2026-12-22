@@ -1,20 +1,43 @@
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA;
+}
+
 :root {
   color-scheme: light dark;
-  --bg: #fbfaf7;
-  --fg: #1b1a17;
-  --muted: #6b675e;
-  --accent: #b4441a;
-  --rule: #dedbd2;
-  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --bg: #fcfbfd;
+  --fg: #1a1530;
+  --muted: #625c78;
+  --accent: #a83f0a;
+  --rule: #dad6e4;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14130f;
-    --fg: #ece9e1;
-    --muted: #9a958a;
-    --accent: #f08a5d;
-    --rule: #2e2c26;
+    --bg: #130f22;
+    --fg: #efecf7;
+    --muted: #a59fbd;
+    --accent: #f8b63f;
+    --rule: #352e52;
   }
 }
 
@@ -30,7 +53,7 @@ body {
   padding: 2rem 1.5rem;
   background: var(--bg);
   color: var(--fg);
-  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 1.0625rem/1.6 "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 main {
@@ -38,9 +61,18 @@ main {
   max-width: 36rem;
 }
 
+.logo {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 1.5rem;
+}
+
 h1 {
   margin: 0;
-  font: 700 clamp(3.5rem, 14vw, 6rem)/1 var(--mono);
+  font-size: clamp(3.5rem, 14vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
   letter-spacing: -0.04em;
 }
 
