@@ -1,0 +1,17 @@
+struct Texture {
+    id: u32,
+
+    pub fn load(mut gpu: Device, path: []u8) -> LoadError!Texture {
+        return Texture { id: try gpu.create_texture(path) };
+    }
+
+    pub fn unload(end self, mut gpu: Device) {
+        gpu.destroy_texture(self.id);
+    }
+}
+
+fn show_logo(mut gpu: Device) -> LoadError!void {
+    let logo = try Texture::load(mut gpu, "logo.ktx");
+    defer logo.unload(mut gpu);   // forget it: compile error
+    draw_fullscreen(mut gpu, logo);
+}

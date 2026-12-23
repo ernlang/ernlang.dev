@@ -1,0 +1,16 @@
+struct Body {
+    height: f32,
+    speed: f32,
+}
+
+fn integrate(mut body: Body, dt: f32) {
+    body.height = body.height + body.speed * dt;
+}
+
+fn update(mut log: BodyLog, dt: f32) {
+    var body = Body { height: 10.0, speed: 0.0 };
+    let before = energy(body);     // read: `body` is intact
+    integrate(mut body, dt);       // modify: visible at the call
+    archive(move body, mut log);   // move: `body` is gone
+    // integrate(mut body, dt);    // rejected: `body` was moved
+}

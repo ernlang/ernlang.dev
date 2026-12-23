@@ -1,0 +1,23 @@
+enum ParseError {
+    Empty,
+    BadDigit(u8),
+}
+
+fn parse_number(text: []u8) -> ParseError!u32 {
+    if text.len() == 0 {
+        return ::Err(::Empty);
+    }
+    var value: u32 = 0;
+    for byte in text {
+        value = value * 10 + try parse_digit(byte);
+    }
+    return value;
+}
+
+fn report(text: []u8, mut out: Writer) {
+    match parse_number(text) {
+        ::Ok(value) => out.write($"value={value}"),
+        ::Err(::Empty) => out.write("empty input"),
+        ::Err(::BadDigit(byte)) => out.write($"bad digit {byte}"),
+    }
+}

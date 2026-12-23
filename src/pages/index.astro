@@ -1,7 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import SpecList from "../components/SpecList.astro";
-import sample from "../components/sample.html?raw";
+import Samples from "../components/Samples.astro";
+import Roadmap from "../components/Roadmap.astro";
+import config from "../specs.json";
 
 const objectives = [
   ["Runtime performance", "Highly performant native code, with controllable costs."],
@@ -29,14 +31,7 @@ const objectives = [
       </figure>
     </section>
 
-    <section class="sample">
-      <div>
-        <h2>What it looks like</h2>
-        <p>A struct states the traits it satisfies, and is checked where it says so. Generic parameters sit in brackets. Results come back from an explicit return.</p>
-        <p class="note"><strong>Provisional notation.</strong> The semantics come first: this syntax will change before the grammar is final.</p>
-      </div>
-      <pre tabindex="0"><code set:html={sample.trimEnd()} /></pre>
-    </section>
+    <Samples />
 
     <section class="objectives">
       <h2>Five objectives, weighed together</h2>
@@ -47,8 +42,10 @@ const objectives = [
 
     <section class="status">
       <h2>Where ERN stands</h2>
-      <p>ERN is in its design phase. There is no compiler to download yet: the language is being specified, and its semantics formally modeled in Lean 4.</p>
+      <p>ERN is in its design phase, and there is no compiler to download yet. Each part of the language is specified before it is built, and its rules are modeled in <a href={`https://github.com/ernlang/ern/tree/${config.commit}/formal`}>Lean&nbsp;4</a>, a proof assistant, to check that they hold together.</p>
       <SpecList />
+      <h3>The thirteen specifications, in order</h3>
+      <Roadmap />
     </section>
   </main>
 </Base>

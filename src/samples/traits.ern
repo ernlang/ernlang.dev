@@ -1,0 +1,19 @@
+trait Shape {
+    fn area(self) -> Meters;
+}
+
+struct Circle satisfies Shape {    // checked here
+    radius: Meters,
+
+    pub fn area(self) -> Meters {
+        return 3.14159 * self.radius * self.radius;
+    }
+}
+
+fn total_area[T: Shape](shapes: []T) -> Meters {
+    var total: Meters = 0.0;
+    for shape in shapes {
+        total = total + shape.area();
+    }
+    return total;
+}

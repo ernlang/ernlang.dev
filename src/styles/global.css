@@ -23,18 +23,18 @@
 
 :root {
   color-scheme: light dark;
-  --night: #130f22;
+  --night: #0a2c36;
   --orange: #e66d28;
   --amber: #f8b63f;
-  --on-tile: #1a1530;
-  --bg: #fcfbfd;
-  --surface: #f1eff6;
-  --fg: #1a1530;
-  --muted: #625c78;
-  --rule: #dad6e4;
+  --on-tile: #08242c;
+  --bg: #ffffff;
+  --surface: #edf3f4;
+  --fg: #0c2730;
+  --muted: #4b636b;
+  --rule: #cddade;
   --accent: #a83f0a;
-  --type: #5a3fc0;
-  --number: #0b6b6b;
+  --type: #0b5a94;
+  --number: #3f6612;
   --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --gutter: clamp(1.25rem, 5vw, 4rem);
@@ -42,14 +42,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #130f22;
-    --surface: #1f1a33;
-    --fg: #efecf7;
-    --muted: #a59fbd;
-    --rule: #352e52;
+    --bg: #0a2c36;
+    --surface: #123a46;
+    --fg: #e9f2f4;
+    --muted: #9db8bf;
+    --rule: #23505d;
     --accent: #f8b63f;
-    --type: #b9a8ff;
-    --number: #7fe0d0;
+    --type: #86cbf2;
+    --number: #b9dc8c;
   }
 }
 
@@ -125,8 +125,8 @@ code, pre, .ipa, .edition {
 
 .over-dark {
   background: var(--night);
-  color: #efecf7;
-  border-color: #352e52;
+  color: #e9f2f4;
+  border-color: #23505d;
 }
 
 .site-header a {
@@ -181,7 +181,7 @@ code, pre, .ipa, .edition {
   gap: 3.5rem 4rem;
   padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter) clamp(4rem, 9vw, 7.5rem);
   background: var(--night);
-  color: #efecf7;
+  color: #e9f2f4;
 }
 
 .hero > div {
@@ -200,7 +200,7 @@ code, pre, .ipa, .edition {
 .hero p {
   max-width: 37.5rem;
   margin: 1.75rem 0;
-  color: #c9c3db;
+  color: #c3d6db;
   font-size: clamp(1.125rem, 1.7vw, 1.3125rem);
   line-height: 1.55;
 }
@@ -219,7 +219,7 @@ code, pre, .ipa, .edition {
   display: flex;
   justify-content: space-between;
   margin-top: 1rem;
-  color: #a59fbd;
+  color: #9db8bf;
   font-size: 0.9375rem;
 }
 
@@ -239,15 +239,73 @@ code, pre, .ipa, .edition {
   background: #ffca66;
 }
 
-.sample, .status {
+.samples, .status {
   padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
 }
 
-.sample {
+.samples h2, .status h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  letter-spacing: -0.025em;
+}
+
+.samples p, .status > p {
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+.samples strong {
+  color: var(--fg);
+}
+
+.samples fieldset {
   display: flex;
   flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 3vw, 2.25rem);
+  margin: 2.5rem 0 2rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.samples label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.samples label:hover {
+  color: var(--fg);
+}
+
+.samples label:has(:checked) {
+  border-color: var(--orange);
+  color: var(--fg);
+}
+
+.samples label:has(:focus-visible) {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.samples input, .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sample {
+  display: none;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: 2.5rem 4.5rem;
+  gap: 2rem 4.5rem;
 }
 
 .sample > div {
@@ -255,28 +313,18 @@ code, pre, .ipa, .edition {
   min-width: 0;
 }
 
-.sample h2, .status h2 {
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
-  letter-spacing: -0.025em;
+.sample h3, .status h3 {
+  font-size: 1.5rem;
 }
 
-.sample p, .status > p {
-  margin-top: 1.25rem;
-  color: var(--muted);
-}
-
-.sample .note {
+.sample .basis {
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
   font-size: 1rem;
 }
 
-.note strong {
-  color: var(--fg);
-}
-
 .sample pre {
-  flex: 1.6 1 min(32rem, 100%);
+  flex: 1.9 1 min(32rem, 100%);
   min-width: 0;
   padding: clamp(1.25rem, 2.6vw, 2rem);
   overflow-x: auto;
@@ -284,6 +332,14 @@ code, pre, .ipa, .edition {
   background: var(--surface);
   font-size: 0.9375rem;
   line-height: 1.65;
+}
+
+.c {
+  color: var(--muted);
+}
+
+.s {
+  color: var(--number);
 }
 
 .k {
@@ -332,7 +388,7 @@ code, pre, .ipa, .edition {
 }
 
 .objectives dl > div + div {
-  border-top: 1px solid rgb(26 21 48 / 0.35);
+  border-top: 1px solid rgb(8 36 44 / 0.35);
 }
 
 .objectives dt {
@@ -403,6 +459,45 @@ code, pre, .ipa, .edition {
   display: block;
   color: var(--accent);
   font-style: normal;
+}
+
+.status h3 {
+  margin: 3.5rem 0 1.25rem;
+}
+
+.roadmap {
+  margin: 0;
+  padding: 0;
+  columns: 20rem;
+  column-gap: 4.5rem;
+  list-style: none;
+  counter-reset: spec;
+}
+
+.roadmap li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  break-inside: avoid;
+  color: var(--muted);
+  counter-increment: spec;
+}
+
+.roadmap li::before {
+  content: counter(spec);
+  flex: 0 0 1.5rem;
+  font: 0.875rem var(--mono);
+}
+
+.roadmap .done {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.roadmap .done .edition {
+  color: var(--accent);
+  font-weight: 400;
 }
 
 .toc-bar {

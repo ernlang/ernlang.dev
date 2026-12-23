@@ -1,0 +1,29 @@
+---
+import { loadSpecs } from "../lib/specs.js";
+
+const validated = new Map((await loadSpecs()).map((spec) => [spec.title, spec.slug]));
+// Work order of the Language Charter, §16.
+const order = [
+  "Memory Model",
+  "Concurrency Model",
+  "Control Flow",
+  "Type System",
+  "Generics and Compile-Time Evaluation",
+  "Effects and Capabilities",
+  "Arithmetic and SIMD",
+  "Data Representation and Layouts",
+  "Modules and Program Structure",
+  "Built-in Primitives and Language–Library Contract",
+  "Interoperability and ABI",
+  "Syntax and Grammar",
+  "Compiler Architecture",
+];
+---
+<ol class="roadmap">
+  {order.map((title) => (
+    <li class:list={{ done: validated.has(title) }}>
+      {validated.has(title) ? <a href={`/specs/${validated.get(title)}/`}>{title}</a> : title}
+      {validated.has(title) && <span class="edition">validated</span>}
+    </li>
+  ))}
+</ol>

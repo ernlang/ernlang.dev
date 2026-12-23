@@ -1,0 +1,68 @@
+---
+import { highlight } from "../lib/highlight.js";
+import access from "../samples/access.ern?raw";
+import concurrency from "../samples/concurrency.ern?raw";
+import endOfLife from "../samples/end-of-life.ern?raw";
+import errors from "../samples/errors.ern?raw";
+import traits from "../samples/traits.ern?raw";
+
+const samples = [
+  {
+    id: "access",
+    name: "Access",
+    text: "A call shows what it does to each argument: read it, modify it, or take it away. Reading is the default, and leaves the argument intact unless its type declares shared state.",
+    basis: { slug: "memory-model", title: "Memory Model" },
+    code: access,
+  },
+  {
+    id: "concurrency",
+    name: "Concurrency",
+    text: "Data handed to a task is lent until the task is joined. State shared between threads is declared by its type, and the memory order is always written.",
+    basis: { slug: "concurrency-model", title: "Concurrency Model" },
+    code: concurrency,
+  },
+  {
+    id: "end-of-life",
+    name: "End of life",
+    text: "There is no hidden destructor. A type can require to be ended, and forgetting to do it is a compile-time error.",
+    code: endOfLife,
+  },
+  {
+    id: "errors",
+    name: "Errors",
+    text: "Errors are ordinary values that can carry data. A failure is always written, and try passes it on to the caller.",
+    code: errors,
+  },
+  {
+    id: "traits",
+    name: "Traits",
+    text: "A struct states the traits it satisfies, and is checked where it says so. Generic parameters sit in brackets.",
+    code: traits,
+  },
+];
+---
+<section class="samples">
+  <h2>What it looks like</h2>
+  <p class="intro"><strong>Provisional notation.</strong> The semantics come first: this syntax will change before the grammar is final.</p>
+  <fieldset>
+    <legend class="visually-hidden">Choose an example</legend>
+    {samples.map(({ id, name }, i) => (
+      <label><input type="radio" name="sample" value={id} checked={i === 0} />{name}</label>
+    ))}
+  </fieldset>
+  {samples.map(({ id, name, text, basis, code }) => (
+    <div class="sample" data-sample={id}>
+      <div>
+        <h3>{name}</h3>
+        <p>{text}</p>
+        <p class="basis">
+          {basis
+            ? <>Rules validated in the <a href={`/specs/${basis.slug}/`}>{basis.title}</a>.</>
+            : "Rules not specified yet: this shows the direction, not a decision."}
+        </p>
+      </div>
+      <pre tabindex="0" aria-label={`${name} example`}><code set:html={highlight(code.trimEnd())} /></pre>
+    </div>
+  ))}
+</section>
+<style is:global set:html={samples.map(({ id }) => `.samples:has([value="${id}"]:checked) [data-sample="${id}"]`).join(",") + "{display:flex}"} />

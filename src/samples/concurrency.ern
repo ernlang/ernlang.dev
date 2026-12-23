@@ -1,0 +1,17 @@
+struct Stats {
+    ticks: Atomic[u64],            // shared between threads
+}
+
+fn frame(
+    mut bodies: []Body,
+    mut particles: []Particle,
+    stats: Stats,
+    dt: f32,
+) {
+    let task = thread::spawn(integrate_all, mut bodies, dt);
+    defer task.join();             // `bodies` is lent until then
+
+    update_particles(mut particles, dt);
+    stats.ticks.fetch_add(1, ::Relaxed);
+    // bodies[0].height = 0.0;     // rejected: lent until `join`
+}
